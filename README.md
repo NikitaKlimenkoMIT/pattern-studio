@@ -4,9 +4,9 @@
 
 An AI model drafts the flat pattern pieces. Code repairs and checks them, a custom cloth simulator sews them together on a human body, and you edit the result by chat, by sketching, or by dragging the pattern by hand.
 
-[![Screen recording: a dress is drafted, sewn on the body, and edited by sketching](docs/demo.gif)](docs/demo.mp4)
+[![Screen recording: a dress is drafted from a photo, sewn on the body, and edited by sketching](docs/demo.gif)](docs/demo.mp4)
 
-*Drafting a dress, then sketching a new neckline, a pocket and an opening. Shortened and sped up. **[Play the video](docs/demo.mp4)** · **[Open the live studio](https://patternmaking-studio.netlify.app)***
+*A photo goes on the moodboard and becomes a dress, then come sketched edits: a new neckline, a pocket and an opening. Shortened, with waits cut out. **[Play the video](docs/demo.mp4)** · **[Open the live studio](https://patternmaking-studio.netlify.app)***
 
 ## This is a redacted version
 
