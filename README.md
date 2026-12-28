@@ -2,13 +2,27 @@
 
 **From a photo or a sentence to a sewing pattern, sewn and draped on a 3D body.**
 
-**[Watch the video](https://pattern-studio-demo.netlify.app)** · **[Open the live studio](https://patternmaking-studio.netlify.app)**
-
 An AI model drafts the flat pattern pieces. Code repairs and checks them, a custom cloth simulator sews them together on a human body, and you edit the result by chat, by sketching, or by dragging the pattern by hand.
 
-![A dress: the sewn garment on the body, and its flat pattern](docs/studio_dress.png)
+[![Screen recording: a dress is drafted, sewn on the body, and edited by sketching](docs/demo.gif)](docs/demo.mp4)
 
-> This is a reduced public version. It holds the cloth solver, the mesher, the sketch cleanup and the agent loop, with small examples that run on their own. The drafting prompts, garment placement, pattern rules, body landmarks and the studio app are not included.
+*Drafting a dress, then sketching a new neckline, a pocket and an opening. Shortened and sped up. **[Play the video](docs/demo.mp4)** · **[Open the live studio](https://patternmaking-studio.netlify.app)***
+
+## This is a redacted version
+
+The full project is private. This repository holds the parts that stand on their own, and **you cannot rebuild the studio from it**.
+
+| Included | Removed |
+|---|---|
+| Cloth mesher | Drafting prompts, and how a photo becomes a pattern |
+| Sewing and draping solver | Placement of the pieces on the body |
+| Sketch cleanup | Pattern repair, checks and editing operations |
+| Agent loop and model providers | Garment details such as pockets, buttons and lapels |
+| Three small examples and tests | Body meshes and their landmarks |
+| | The studio app and its server |
+| | Generated garments, test sets and full experiment logs |
+
+The recording, pictures and results below come from the full version. The examples here use a simple toy skirt instead.
 
 ## What the studio can do
 
@@ -27,17 +41,7 @@ An AI model drafts the flat pattern pieces. Code repairs and checks them, a cust
 
 ## How it works
 
-```mermaid
-flowchart LR
-  A[Photo, text or sketch] --> B[Model drafts pieces]
-  B --> C[Code repairs: mirror, close, match seams]
-  C --> D{Checks pass?}
-  D -- specific errors --> B
-  D -- yes --> E[Place on body]
-  E --> F[Sew and drape]
-  F --> G[Look and edit]
-  G --> C
-```
+A model drafts the pieces from a photo, a sentence or a sketch. Code mirrors them, closes the outlines and matches the seams, then checks the result. If a check fails, the model gets the specific error and corrects it. A pattern that passes is placed on the body, sewn and draped, and every edit goes through the same steps.
 
 The rule behind it: **the model decides, code calculates.** Each time geometry moved out of the model and into code, drafting got faster and more reliable. Moving seam arithmetic into code took one dress from 448 seconds and six failed checks to 79 seconds and a pass on the first check.
 
